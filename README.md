@@ -1,12 +1,22 @@
 # Benchmarking zero-shot single-cell foundation models for batch robustness
 
-An exploratory, reproducible comparison of frozen cell embeddings from **Geneformer, scGPT and scFoundation** with two conventional baselines (PCA and Harmony) on a public human pancreas scRNA-seq dataset.
+## Motivation
 
-**Research question:** Without fine-tuning, how well do pretrained single-cell foundation model embeddings mix sequencing batches while preserving biological cell-type identity?
+My interest in this project comes from my previous work on batch correction in Cell Painting, where technical variability can affect the interpretation of image-based cellular morphology profiles. I wanted to explore how the same problem is addressed in a different type of biological data: single-cell transcriptomics.
+
+Although the sources of technical variation differ between microscopy and RNA sequencing, the underlying challenge is similar: how can we reduce batch effects without losing meaningful biological information?
+
+I was particularly interested in whether pretrained foundation models could learn cell representations that are naturally robust to batch effects, and how they would compare to more traditional approaches. This project allowed me to build on my Cell Painting experience while gaining hands-on experience with single-cell RNA-seq analysis, pretrained transformers and quantitative benchmarking.
+
+## Project overview
+
+I compared three pretrained single-cell foundation models — **Geneformer, scGPT and scFoundation** — against two conventional baselines, PCA and Harmony, using a public human pancreas scRNA-seq dataset. I used the foundation models in a zero-shot setting, without fine-tuning.
+
+**Research question:** How well do pretrained single-cell foundation model embeddings reduce batch-associated variation while preserving biological cell-type identity?
 
 ![Batch correction versus biological conservation](figures/benchmark_tradeoff.png)
 
-## Key findings
+## What I found
 
 - Harmony achieved the highest overall score (0.810), compared with PCA (0.696).
 - scFoundation was the highest-scoring foundation model (0.653) and had the strongest biological conservation among the three.
@@ -14,7 +24,7 @@ An exploratory, reproducible comparison of frozen cell embeddings from **Genefor
 - scGPT had the highest batch ASW among the foundation models (0.878).
 - Reducing high-dimensional embeddings to 50 principal components preserved the main conclusions.
 
-These findings describe the tested dataset and configurations, not the general performance of the original models or of their fine-tuned variants.
+For me, the most interesting result was that the conventional approaches outperformed the frozen foundation model embeddings overall. It reinforced the importance of choosing methods based on the biological task and validating them quantitatively, rather than assuming pretrained models will automatically be more robust to technical variation. These findings are specific to the dataset and model configurations tested.
 
 ## Dataset
 
@@ -87,6 +97,15 @@ UMAP uses 15 neighbors and random seed 42 for visualization only. The batch-colo
 | scFoundation | 0.791 | 0.394 | 0.550 | 0.862 |
 
 The high-dimensional representations were projected to 50 components using randomized PCA (seed 42); the existing 50-dimensional baselines were left unchanged. This check supports the main qualitative result under this alternative representation, but does not remove all differences in embedding geometry.
+
+## What I learned
+
+- How batch effects in transcriptomics can be assessed through cell-level embeddings, connecting my previous imaging-based work with a new biological data modality.
+- How to prepare single-cell RNA-seq data with AnnData and Scanpy, map genes to model-specific vocabularies and extract representations from pretrained models using PyTorch.
+- How to assess the trade-off between batch mixing and cell-type preservation using complementary quantitative metrics, and test whether the findings are sensitive to embedding dimensionality.
+- How to troubleshoot GPU memory limitations by implementing chunked attention for scFoundation without dropping genes or changing the model weights.
+
+Working through the full workflow, from raw counts to benchmark results, helped me connect my background in cell profiling with single-cell transcriptomics and machine learning.
 
 ## Run the analysis in Google Colab
 
