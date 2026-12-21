@@ -1,0 +1,6 @@
+Method,Batch ASW,Batch mixing,Cell-type ASW,Cell-type purity
+PCA,0.844,0.382,0.589,0.971
+Harmony,0.944,0.689,0.635,0.971
+Geneformer,0.814,0.489,0.440,0.487
+scGPT,0.870,0.436,0.511,0.712
+scFoundation,0.791,0.394,0.550,0.862
